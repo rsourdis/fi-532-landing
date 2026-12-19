@@ -1,0 +1,4 @@
+# pnpm settings for this single-package repo (no workspace packages).
+# Only install versions that have been on the registry for at least 7 days.
+# This is the pnpm-native version of `min-release-age=7` in .npmrc, which pnpm ignores.
+minimumReleaseAge: 10080
