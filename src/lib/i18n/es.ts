@@ -14,10 +14,9 @@ export const es: Translations = {
     subCopy:
       "Un presupuesto compartido para parejas, familias y pisos compartidos. Cada sueldo se reparte 50/30/20 automáticamente, y todo el hogar ve un único número claro.",
     trust: ["Sin conectar tu banco", "Invita a tu pareja en segundos", "Gratis para empezar"],
+    secondaryCta: "Mira cómo funciona",
     phoneAlt:
       "Panel de FI-532 con 2357 € disponibles para gastar, ingresos, gastos y el presupuesto 50/30/20 del ciclo",
-    sideLeftAlt: "Categorías de básicos, lujos y ahorros en FI-532 con lo gastado y lo disponible",
-    sideRightAlt: "Balance del hogar en FI-532 con la parte de cada miembro y quién debe a quién",
     cardLeft: { k: "Disponible", v: "2357 €", s: "▲ 294 € por debajo del ritmo" },
     cardOwes: { k: "Javier te debe", v: "38,40 €", s: "Súper · Fibra · Cena" },
   },
@@ -118,16 +117,38 @@ export const es: Translations = {
       },
     },
     callouts: {
-      bucketsLabel: "Este ciclo",
-      bucketsSegs: ["Básicos 50", "Lujos 30", "Ahorros 20"],
       together: { k: "Javier te debe", v: "38,40 €", s: "Súper · Fibra · Cena" },
       bills: { k: "Vence mañana", v: "Alquiler · 950 €", s: "🔔 Recordatorio activado" },
-      applepayTitle: "Registrado desde Apple Pay",
-      applepayBody: "Mercadona · −53,83 € · Supermercado",
-      applepayNow: "ahora",
-      voiceQuote: "“Gasté 25 euros en el súper”",
-      assistantQuote: "“¿Qué podemos recortar?”",
-      insights: { k: "Comer fuera", v: "−48%", s: "vs. ciclo anterior" },
+    },
+    scenes: {
+      buckets: {
+        label: "Este ciclo",
+        meta: "Quedan 19 días",
+        rows: [
+          { name: "Básicos", detail: "Quedan 1526 € de 2180 €", pct: 30 },
+          { name: "Lujos", detail: "Quedan 831 € de 1260 €", pct: 34 },
+          { name: "Ahorros", detail: "4680 € · 20% de ingresos", pct: 100 },
+        ],
+      },
+      together: {
+        label: "Casa García",
+        meta: "Octubre",
+        paid: "Pagado",
+        members: [
+          { initial: "L", name: "Lucía", share: "54% de ingresos", paid: "603 €" },
+          { initial: "J", name: "Javier", share: "46% de ingresos", paid: "479 €" },
+        ],
+        settle: "Saldar",
+      },
+      bills: {
+        label: "Próximos recibos",
+        meta: "3 esta semana",
+        items: [
+          { icon: "🏠", name: "Alquiler", due: "Mañana · recordatorio activado", amount: "950 €" },
+          { icon: "⚡", name: "Luz", due: "3 oct", amount: "68,40 €" },
+          { icon: "📶", name: "Fibra", due: "6 oct", amount: "72 €" },
+        ],
+      },
     },
     moreLabel: "Y todo lo demás que necesita un hogar",
     more: [

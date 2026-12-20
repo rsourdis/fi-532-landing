@@ -18,23 +18,23 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="fixed top-3 left-0 right-0 z-50 px-3">
-      {/* Floating glass pill */}
-      <div className="mx-auto max-w-5xl rounded-[28px] border border-white/10 bg-night/75 backdrop-blur-xl">
-        <nav className="flex h-14 items-center justify-between pl-3 pr-2">
+    <header className="fixed inset-x-0 top-3 z-50 px-3 sm:top-[18px]">
+      {/* Floating glass pill — hugs its content on desktop */}
+      <div className="glass mx-auto w-full rounded-[28px] md:w-fit md:rounded-full">
+        <nav className="flex h-14 items-center justify-between gap-6 pl-4 pr-2 md:h-[58px] md:gap-8 md:pl-[18px] md:pr-[9px]">
           <AppLogo
             href="#"
             textClassName="text-base text-white"
-            iconClassName="size-8"
+            iconClassName="size-7"
           />
 
           {/* Desktop links */}
-          <ul className="hidden md:flex items-center gap-7">
+          <ul className="hidden items-center gap-7 md:flex">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-semibold text-stone-400 transition-colors hover:text-white"
+                  className="text-[15px] text-dim transition-colors hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -42,11 +42,11 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden items-center gap-3 md:flex">
             <LanguageSelector />
             <a
               href="#download"
-              className="inline-flex items-center rounded-full bg-teal-500 px-5 py-2 text-sm font-extrabold text-ink transition-colors hover:bg-teal-400"
+              className="inline-flex items-center rounded-full bg-teal-500 px-5 py-[11px] text-[15px] font-semibold text-ink transition-colors hover:bg-teal-400"
             >
               {t.nav.downloadApp}
             </a>
@@ -55,7 +55,7 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2.5 text-stone-300"
+            className="p-2.5 text-frost md:hidden"
             aria-label="Toggle menu"
             aria-expanded={mobileOpen}
           >
@@ -65,14 +65,14 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-white/10 px-5 pb-5 pt-3">
+          <div className="border-t border-white/10 px-5 pb-5 pt-3 md:hidden">
             <ul className="flex flex-col gap-1">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block py-2 text-base font-semibold text-stone-300"
+                    className="block py-2 text-base font-medium text-frost"
                   >
                     {link.label}
                   </a>
@@ -85,7 +85,7 @@ export default function Navbar() {
                 <a
                   href="#download"
                   onClick={() => setMobileOpen(false)}
-                  className="inline-flex w-full items-center justify-center rounded-full bg-teal-500 px-5 py-3 text-sm font-extrabold text-ink"
+                  className="inline-flex w-full items-center justify-center rounded-full bg-teal-500 px-5 py-3 text-[15px] font-semibold text-ink"
                 >
                   {t.nav.downloadApp}
                 </a>

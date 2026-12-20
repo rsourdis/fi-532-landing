@@ -1,45 +1,42 @@
 "use client";
 
 import AnimateInView from "./AnimateInView";
-import { HeadlineText, SectionLabel } from "./ui";
+import { CONTAINER, HeadlineText, SectionHead } from "./ui";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function HowItWorks() {
   const { t } = useLanguage();
 
   return (
-    <section className="border-y border-white/10 bg-raised py-24 md:py-28">
-      <div className="mx-auto max-w-6xl px-6">
-        <AnimateInView>
-          <div className="mb-14 text-center">
-            <SectionLabel>{t.howItWorks.sectionLabel}</SectionLabel>
-            <h2 className="font-display text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl">
-              <HeadlineText value={t.howItWorks.headline} />
-            </h2>
-          </div>
-        </AnimateInView>
+    <section className="pb-20 pt-4 md:pb-[130px] md:pt-10">
+      <div className={CONTAINER}>
+        <SectionHead label={t.howItWorks.sectionLabel}>
+          <HeadlineText value={t.howItWorks.headline} />
+        </SectionHead>
 
-        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {t.howItWorks.steps.map((step, i) => (
-            <AnimateInView as="li" key={step.title} delay={i * 100}>
-              <div className="flex items-center gap-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-teal-500 font-display text-xl font-black text-ink">
+        <div className="relative">
+          {/* Line the three steps sit on */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 top-[21px] hidden h-px md:block"
+            style={{
+              background: "linear-gradient(90deg, var(--color-teal-500), rgb(18 199 122 / 0.1))",
+            }}
+          />
+          <ol className="grid gap-9 md:grid-cols-3 md:gap-0">
+            {t.howItWorks.steps.map((step, i) => (
+              <AnimateInView as="li" key={step.title} delay={i * 100} className="md:pr-11">
+                <span className="relative grid size-[43px] place-items-center rounded-full border border-teal-500 bg-night font-display font-bold text-teal-500 shadow-[0_0_24px_rgb(18_199_122/0.4)]">
                   {i + 1}
                 </span>
-                {/* Connector to the next step */}
-                {i < t.howItWorks.steps.length - 1 && (
-                  <span className="hidden h-px flex-1 bg-white/15 md:block" aria-hidden="true" />
-                )}
-              </div>
-              <h3 className="mt-5 font-display text-xl font-black text-white">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-base leading-relaxed text-stone-400">
-                {step.description}
-              </p>
-            </AnimateInView>
-          ))}
-        </ol>
+                <h3 className="mt-[26px] font-display text-[26px] font-bold leading-none tracking-[-0.03em] text-white lg:text-[28px]">
+                  {step.title}
+                </h3>
+                <p className="mt-2.5 text-[17px] leading-relaxed text-dim">{step.description}</p>
+              </AnimateInView>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );

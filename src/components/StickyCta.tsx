@@ -28,16 +28,16 @@ export default function StickyCta() {
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       aria-hidden={!visible}
     >
-      <div className="flex items-center gap-3 rounded-[22px] border border-white/10 bg-night/85 p-2.5 pl-3 shadow-[0_20px_50px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+      <div className="glass flex items-center gap-3 rounded-[22px] bg-night/80 p-2.5 pl-3 shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
         <Image src={logoIcon} alt="" className="size-10 rounded-[10px]" />
         <div className="min-w-0 flex-1">
-          <div className="font-display text-sm font-black text-white">FI-532</div>
-          <div className="truncate text-xs text-stone-400">{t.stickyCta.text}</div>
+          <div className="font-display text-sm font-bold text-white">FI-532</div>
+          <div className="truncate text-xs text-dim">{t.stickyCta.text}</div>
         </div>
         <a
           href={APP_STORE_URL}
           tabIndex={visible ? 0 : -1}
-          className="rounded-full bg-teal-500 px-5 py-2.5 text-sm font-extrabold text-ink active:bg-teal-400"
+          className="rounded-full bg-teal-500 px-5 py-2.5 text-sm font-semibold text-ink active:bg-teal-400"
         >
           {t.stickyCta.button}
         </a>

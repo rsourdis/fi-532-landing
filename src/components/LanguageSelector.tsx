@@ -19,7 +19,7 @@ export default function LanguageSelector() {
           <button
             key={lang}
             onClick={() => setLocale(lang)}
-            className="rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-widest transition-all duration-200"
+            className="rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-widest transition-all duration-200"
             style={
               isActive
                 ? {
@@ -28,14 +28,14 @@ export default function LanguageSelector() {
                   }
                 : {
                     backgroundColor: "transparent",
-                    color: "#5c5c5c",
+                    color: "#7d8f84",
                   }
             }
             onMouseEnter={(e) => {
-              if (!isActive) e.currentTarget.style.color = "#999999";
+              if (!isActive) e.currentTarget.style.color = "#c9d6cd";
             }}
             onMouseLeave={(e) => {
-              if (!isActive) e.currentTarget.style.color = "#5c5c5c";
+              if (!isActive) e.currentTarget.style.color = "#7d8f84";
             }}
             aria-label={`Switch to ${lang === "en" ? "English" : "Spanish"}`}
             aria-pressed={isActive}

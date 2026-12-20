@@ -21,6 +21,28 @@ export interface FeatureCardTranslation {
   alt: string;
 }
 
+// Interface pieces drawn inside the scenic feature cards
+export interface SceneRow {
+  name: string;
+  detail: string;
+  /** Share of the bucket already used, 0–100 */
+  pct: number;
+}
+
+export interface SceneMember {
+  initial: string;
+  name: string;
+  share: string;
+  paid: string;
+}
+
+export interface SceneBill {
+  icon: string;
+  name: string;
+  due: string;
+  amount: string;
+}
+
 export interface TitledTranslation {
   title: string;
   description: string;
@@ -49,9 +71,8 @@ export interface Translations {
     headline: Headline;
     subCopy: string;
     trust: readonly [string, string, string];
+    secondaryCta: string;
     phoneAlt: string;
-    sideLeftAlt: string;
-    sideRightAlt: string;
     cardLeft: StatCallout;
     cardOwes: StatCallout;
   };
@@ -98,16 +119,29 @@ export interface Translations {
       insights: FeatureCardTranslation;
     };
     callouts: {
-      bucketsLabel: string;
-      bucketsSegs: readonly [string, string, string];
       together: StatCallout;
       bills: StatCallout;
-      applepayTitle: string;
-      applepayBody: string;
-      applepayNow: string;
-      voiceQuote: string;
-      assistantQuote: string;
-      insights: StatCallout;
+    };
+    // Figures match the localized screenshots (same household, same cycle)
+    scenes: {
+      buckets: {
+        label: string;
+        meta: string;
+        rows: readonly [SceneRow, SceneRow, SceneRow];
+      };
+      together: {
+        label: string;
+        meta: string;
+        paid: string;
+        members: readonly [SceneMember, SceneMember];
+        settle: string;
+      };
+      bills: {
+        label: string;
+        meta: string;
+        // First item is the one due next
+        items: readonly [SceneBill, SceneBill, SceneBill];
+      };
     };
     moreLabel: string;
     more: readonly [
