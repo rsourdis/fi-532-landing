@@ -1,35 +1,28 @@
 "use client";
 
-import { ShieldCheck, Users, RefreshCw, Languages } from "lucide-react";
+import { CONTAINER } from "./ui";
 import { useLanguage } from "@/contexts/LanguageContext";
-
-const ICONS = [ShieldCheck, Users, RefreshCw, Languages];
 
 export default function ProofStrip() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative border-y border-white/10 bg-raised">
-      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-8 px-6 py-10 lg:grid-cols-4">
-        {t.proof.items.map((item, i) => {
-          const Icon = ICONS[i];
-          return (
-            <li key={item.title} className="flex items-start gap-3.5">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-teal-500/12 text-teal-400">
-                <Icon size={20} />
-              </span>
-              <div>
-                <div className="font-display text-[15px] font-extrabold text-white">
-                  {item.title}
-                </div>
-                <div className="text-sm leading-snug text-stone-400">
-                  {item.description}
-                </div>
+    <section className="relative">
+      <div className={CONTAINER}>
+        <ul className="grid grid-cols-2 border-t border-line lg:grid-cols-4">
+          {t.proof.items.map((item) => (
+            <li
+              key={item.title}
+              className="py-6 pr-5 odd:border-r odd:border-line even:pl-5 lg:border-r lg:border-line lg:py-[26px] lg:pl-7 lg:pr-7 lg:first:pl-0 lg:last:border-r-0"
+            >
+              <div className="font-display text-[17px] font-bold leading-tight text-white sm:text-[19px]">
+                {item.title}
               </div>
+              <div className="mt-1 text-[15px] leading-snug text-dim">{item.description}</div>
             </li>
-          );
-        })}
-      </ul>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

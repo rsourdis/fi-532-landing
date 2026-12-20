@@ -14,10 +14,9 @@ export const en: Translations = {
     subCopy:
       "One shared budget for couples, families and roommates. Every paycheck is split 50/30/20 automatically, so your whole household sees one honest number.",
     trust: ["No bank login needed", "Invite your partner in seconds", "Free to start"],
+    secondaryCta: "See how it works",
     phoneAlt:
       "FI-532 dashboard showing $3,990 left to spend, income, expenses and the 50/30/20 budget for the cycle",
-    sideLeftAlt: "FI-532 needs, wants and savings buckets with spent and remaining amounts",
-    sideRightAlt: "FI-532 household balance showing each member's share and who owes whom",
     cardLeft: { k: "Left to spend", v: "$3,990", s: "▲ $497 under pace" },
     cardOwes: { k: "Alex owes you", v: "$42.10", s: "Groceries · Internet · Dinner" },
   },
@@ -118,16 +117,38 @@ export const en: Translations = {
       },
     },
     callouts: {
-      bucketsLabel: "This cycle",
-      bucketsSegs: ["Needs 50", "Wants 30", "Savings 20"],
       together: { k: "Alex owes you", v: "$42.10", s: "Groceries · Internet · Dinner" },
       bills: { k: "Due tomorrow", v: "Rent · $1,650", s: "🔔 Reminder set" },
-      applepayTitle: "Logged from Apple Pay",
-      applepayBody: "Trader Joe’s · −$114.09 · Groceries",
-      applepayNow: "now",
-      voiceQuote: "“I spent 86 dollars at Costco”",
-      assistantQuote: "“What can we cut?”",
-      insights: { k: "Dining out", v: "−56%", s: "vs. last cycle" },
+    },
+    scenes: {
+      buckets: {
+        label: "This cycle",
+        meta: "19 days left",
+        rows: [
+          { name: "Needs", detail: "$2,583 left of $3,689", pct: 30 },
+          { name: "Wants", detail: "$1,407 left of $2,132", pct: 34 },
+          { name: "Savings", detail: "$7,920 · 20% of income", pct: 100 },
+        ],
+      },
+      together: {
+        label: "The Parkers",
+        meta: "October",
+        paid: "Paid",
+        members: [
+          { initial: "S", name: "Sam", share: "59% of income", paid: "$1,091" },
+          { initial: "A", name: "Alex", share: "41% of income", paid: "$741" },
+        ],
+        settle: "Settle up",
+      },
+      bills: {
+        label: "Upcoming bills",
+        meta: "3 this week",
+        items: [
+          { icon: "🏠", name: "Rent", due: "Tomorrow · reminder set", amount: "$1,650" },
+          { icon: "⚡", name: "Electricity", due: "Oct 3", amount: "$94.60" },
+          { icon: "📶", name: "Internet", due: "Oct 6", amount: "$70" },
+        ],
+      },
     },
     moreLabel: "And everything else a household needs",
     more: [

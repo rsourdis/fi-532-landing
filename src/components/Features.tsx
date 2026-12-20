@@ -1,224 +1,221 @@
 "use client";
 
-import Image from "next/image";
 import type { ReactNode } from "react";
-import {
-  ScanLine,
-  PiggyBank,
-  ShoppingCart,
-  CalendarDays,
-  Search,
-  Download,
-} from "lucide-react";
 import AnimateInView from "./AnimateInView";
-import { HeadlineText, Phone, QuoteCard, SectionLabel, StatCard } from "./ui";
-import logoIcon from "@/assets/logo/icon.png";
+import { CONTAINER, HeadlineText, Phone, SectionHead } from "./ui";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getAsset, type AssetKey } from "@/lib/i18n/assets";
 import type { FeatureCardTranslation } from "@/lib/i18n/types";
 import { cn } from "@/lib/utils";
 
-const MORE_ICONS = [ScanLine, PiggyBank, ShoppingCart, CalendarDays, Search, Download];
+// Bar colors for needs / wants / savings — same as the split ring
+const ROW_COLORS = ["bg-teal-500", "bg-frost", "bg-teal-200"] as const;
+
+// Real screens, shown in the capture panel under the scenes
+const CAPTURES = ["applepay", "voice", "assistant", "insights"] as const;
 
 export default function Features() {
   const { t } = useLanguage();
-  const { cards, callouts } = t.features;
+  const { cards, callouts, scenes } = t.features;
 
   return (
-    <section id="features" className="scroll-mt-24 py-24 md:py-32">
-      <div className="mx-auto max-w-6xl px-6">
-        <AnimateInView>
-          <div className="mx-auto mb-14 max-w-3xl text-center">
-            <SectionLabel>{t.features.sectionLabel}</SectionLabel>
-            <h2 className="font-display text-4xl font-black leading-[1.05] tracking-tight text-white text-balance sm:text-5xl">
-              <HeadlineText value={t.features.headline} />
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-stone-400">
-              {t.features.description}
-            </p>
-          </div>
-        </AnimateInView>
+    <section id="features" className="scroll-mt-24 py-20 md:py-[130px]">
+      <div className={CONTAINER}>
+        <SectionHead label={t.features.sectionLabel} description={t.features.description}>
+          <HeadlineText value={t.features.headline} />
+        </SectionHead>
 
-        {/* ── Bento ── */}
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
-          <FeatureCard
-            shot="buckets"
-            copy={cards.buckets}
-            variant="green"
-            wide
-            className="md:col-span-2 lg:col-span-4"
-          >
-            <div className="absolute left-1/2 top-[150px] w-[250px] -translate-x-[60%] rounded-[20px] lg:-translate-x-[85%] bg-white px-5 py-4 text-ink shadow-[0_18px_50px_rgba(4,22,14,0.35)]">
-              <div className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#0a7a4a]">
-                {callouts.bucketsLabel}
+        {/* ── Scenes: the three core jobs, drawn as live interface pieces ── */}
+        <div className="grid gap-[18px] lg:grid-cols-3">
+          <Scene copy={cards.buckets} backdrop="scene-forest">
+            <SceneLabel left={scenes.buckets.label} right={scenes.buckets.meta} />
+            {scenes.buckets.rows.map((row, i) => (
+              <div key={row.name} className="mt-4">
+                <div className="mb-[7px] flex items-baseline justify-between gap-3 text-[15px]">
+                  <span className="font-semibold text-white">{row.name}</span>
+                  <span className="text-right text-white/65">{row.detail}</span>
+                </div>
+                <div className="h-[7px] overflow-hidden rounded-full bg-white/15">
+                  <span
+                    className={cn("block h-full rounded-full", ROW_COLORS[i])}
+                    style={{ width: `${row.pct}%` }}
+                  />
+                </div>
               </div>
-              <div className="mt-2.5 flex h-2.5 gap-1 overflow-hidden rounded-full">
-                <span className="block h-full rounded-full bg-teal-500" style={{ flex: 50 }} />
-                <span className="block h-full rounded-full bg-ink" style={{ flex: 30 }} />
-                <span className="block h-full rounded-full bg-[#9df0c8]" style={{ flex: 20 }} />
+            ))}
+          </Scene>
+
+          <Scene copy={cards.together} backdrop="scene-lagoon" delay={90}>
+            <SceneLabel left={scenes.together.label} right={scenes.together.meta} />
+            <ul className="mt-2">
+              {scenes.together.members.map((member, i) => (
+                <li
+                  key={member.name}
+                  className="flex items-center gap-3 border-b border-white/12 py-3 text-[15px]"
+                >
+                  <span
+                    className={cn(
+                      "grid size-[34px] shrink-0 place-items-center rounded-full text-sm font-semibold text-ink",
+                      i === 0 ? "bg-frost" : "bg-sun",
+                    )}
+                  >
+                    {member.initial}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-white">{member.name}</span>
+                    <span className="block text-[13px] text-white/60">{member.share}</span>
+                  </span>
+                  <span className="ml-auto text-right">
+                    <span className="block text-[13px] text-white/60">{scenes.together.paid}</span>
+                    <span className="block tabular-nums text-white">{member.paid}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3.5 flex items-center justify-between gap-3">
+              <div>
+                <div className="text-xs text-white/65">{callouts.together.k}</div>
+                <div className="font-display text-[26px] font-bold leading-tight tracking-[-0.03em] text-white">
+                  {callouts.together.v}
+                </div>
               </div>
-              <div className="mt-2 flex justify-between text-[11px] font-extrabold">
-                {callouts.bucketsSegs.map((seg) => (
-                  <span key={seg}>{seg}</span>
-                ))}
-              </div>
+              <span className="rounded-full bg-white px-3.5 py-2 text-[13px] font-semibold text-ink">
+                {scenes.together.settle}
+              </span>
             </div>
-          </FeatureCard>
+          </Scene>
 
-          <FeatureCard shot="together" copy={cards.together} className="lg:col-span-2">
-            <StatCard
-              value={callouts.together}
-              className="absolute left-1/2 top-[120px] -translate-x-[30%] scale-90"
-            />
-          </FeatureCard>
+          <Scene copy={cards.bills} backdrop="scene-dusk" delay={180}>
+            <SceneLabel left={scenes.bills.label} right={scenes.bills.meta} />
+            <ul className="mt-2">
+              {scenes.bills.items.map((bill, i) => (
+                <li
+                  key={bill.name}
+                  className="grid grid-cols-[38px_1fr_auto] items-center gap-3 border-b border-white/12 py-[11px] text-[15px] last:border-b-0"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="grid size-[38px] place-items-center rounded-[11px] bg-white/12"
+                  >
+                    {bill.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-white">{bill.name}</span>
+                    <span className={cn("block text-[13px]", i === 0 ? "text-sun" : "text-white/60")}>
+                      {bill.due}
+                    </span>
+                  </span>
+                  <span className="tabular-nums text-white">{bill.amount}</span>
+                </li>
+              ))}
+            </ul>
+          </Scene>
+        </div>
 
-          <FeatureCard shot="bills" copy={cards.bills} className="lg:col-span-2">
-            <StatCard
-              value={callouts.bills}
-              className="absolute left-1/2 top-[130px] -translate-x-[72%] scale-90"
-            />
-          </FeatureCard>
-
-          <FeatureCard shot="applepay" copy={cards.applepay} className="lg:col-span-2">
-            {/* iOS-style notification */}
-            <div className="absolute left-1/2 top-[110px] flex w-[280px] -translate-x-1/2 items-start gap-3 rounded-[20px] bg-white/[0.97] p-3.5 text-left text-ink shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
-              <Image src={logoIcon} alt="" className="size-10 shrink-0 rounded-[10px]" />
-              <div className="min-w-0 flex-1">
-                <div className="flex justify-between text-[11px] font-bold text-stone-500">
-                  <span>FI-532</span>
-                  <span>{callouts.applepayNow}</span>
-                </div>
-                <div className="text-sm font-extrabold leading-tight">
-                  {callouts.applepayTitle}
-                </div>
-                <div className="truncate text-[13px] font-semibold text-stone-600">
-                  {callouts.applepayBody}
-                </div>
-              </div>
-            </div>
-          </FeatureCard>
-
-          <FeatureCard shot="voice" copy={cards.voice} className="lg:col-span-2">
-            <QuoteCard className="absolute left-1/2 top-[80px] w-[230px] -translate-x-[40%]">
-              {callouts.voiceQuote}
-            </QuoteCard>
-          </FeatureCard>
-
-          <FeatureCard shot="assistant" copy={cards.assistant} className="lg:col-span-2">
-            <QuoteCard className="absolute left-1/2 top-[150px] -translate-x-[30%] whitespace-nowrap">
-              {callouts.assistantQuote}
-            </QuoteCard>
-          </FeatureCard>
-
-          <FeatureCard
-            shot="insights"
-            copy={cards.insights}
-            wide
-            className="lg:col-span-4"
-          >
-            <StatCard
-              value={callouts.insights}
-              className="absolute left-1/2 top-[170px] -translate-x-[5%]"
-            />
-          </FeatureCard>
+        {/* ── Captures: the real screens behind the ways to log and review ── */}
+        <div className="mt-[18px] grid grid-cols-2 gap-x-5 gap-y-10 overflow-hidden rounded-[28px] border border-line bg-gradient-to-b from-raised to-[#080c0a] px-5 pt-9 sm:rounded-[34px] lg:grid-cols-4 lg:gap-x-[30px] lg:px-10 lg:pt-14">
+          {CAPTURES.map((shot, i) => (
+            <Capture key={shot} shot={shot} copy={cards[shot]} lowered={i % 2 === 1} delay={i * 70} />
+          ))}
         </div>
 
         {/* ── Everything else ── */}
         <AnimateInView>
-          <h3 className="mb-8 mt-20 text-center font-display text-2xl font-black tracking-tight text-white">
+          <h3 className="mb-6 mt-16 font-display text-2xl font-bold tracking-[-0.02em] text-white md:mt-20">
             {t.features.moreLabel}
           </h3>
         </AnimateInView>
-        <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {t.features.more.map((item, i) => {
-            const Icon = MORE_ICONS[i];
-            return (
-              <AnimateInView as="li" key={item.title} delay={(i % 3) * 70}>
-                <div className="flex items-start gap-4">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-teal-500/12 text-teal-400">
-                    <Icon size={20} />
-                  </span>
-                  <div>
-                    <div className="font-display text-base font-extrabold text-white">
-                      {item.title}
-                    </div>
-                    <p className="mt-0.5 text-[15px] leading-relaxed text-stone-400">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </AnimateInView>
-            );
-          })}
+        <ul className="grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+          {t.features.more.map((item, i) => (
+            <AnimateInView
+              as="li"
+              key={item.title}
+              delay={(i % 3) * 70}
+              className="border-t border-line py-5"
+            >
+              <div className="font-semibold text-white">{item.title}</div>
+              <p className="mt-0.5 text-[15px] leading-relaxed text-dim">{item.description}</p>
+            </AnimateInView>
+          ))}
         </ul>
       </div>
     </section>
   );
 }
 
-function FeatureCard({
+function SceneLabel({ left, right }: { left: string; right: string }) {
+  return (
+    <div className="flex justify-between gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/70">
+      <span>{left}</span>
+      <span>{right}</span>
+    </div>
+  );
+}
+
+/** Tall scenic card: a glass interface piece on top, the feature copy at the bottom. */
+function Scene({
+  copy,
+  backdrop,
+  delay = 0,
+  children,
+}: {
+  copy: FeatureCardTranslation;
+  backdrop: "scene-forest" | "scene-lagoon" | "scene-dusk";
+  delay?: number;
+  /** The interface piece shown in the glass panel */
+  children: ReactNode;
+}) {
+  return (
+    <AnimateInView delay={delay} className="h-full">
+      <article
+        className={cn(
+          "flex h-full flex-col overflow-hidden rounded-[26px] border border-line p-6 sm:p-[30px] lg:min-h-[600px]",
+          backdrop,
+        )}
+      >
+        <div className="glass mt-0 rounded-[20px] p-5 lg:mt-[26px]">{children}</div>
+        <div className="mt-auto pt-10">
+          <h3 className="font-display text-[30px] font-bold leading-none tracking-[-0.035em] text-white sm:text-[34px]">
+            <HeadlineText value={copy.headline} emClassName="" />
+          </h3>
+          <p className="mt-2.5 text-base leading-relaxed text-white/70">{copy.desc}</p>
+        </div>
+      </article>
+    </AnimateInView>
+  );
+}
+
+/** One real screen in the capture panel — the phone is cropped by its own frame. */
+function Capture({
   shot,
   copy,
-  variant = "dark",
-  wide = false,
-  className,
-  children,
+  lowered,
+  delay,
 }: {
   shot: AssetKey;
   copy: FeatureCardTranslation;
-  variant?: "dark" | "green";
-  /** On desktop, lay out copy and phone side by side */
-  wide?: boolean;
-  className?: string;
-  /** Callout card(s), positioned over the phone */
-  children?: ReactNode;
+  /** Sits lower than its neighbours on desktop, for a staggered row */
+  lowered: boolean;
+  delay: number;
 }) {
   const { locale } = useLanguage();
-  const green = variant === "green";
 
   return (
-    <AnimateInView className={className}>
-      <article
-        className={cn(
-          "relative flex h-[500px] flex-col overflow-hidden rounded-[28px]",
-          green ? "bg-teal-500 text-ink" : "border border-white/10 bg-raised text-white",
-          wide && "lg:flex-row lg:items-stretch",
-        )}
-      >
-        <div className={cn("p-7 pb-0", wide && "lg:flex lg:w-[46%] lg:flex-col lg:justify-center lg:p-10 lg:pr-0")}>
-          <h3
-            className={cn(
-              "font-display text-[28px] font-black leading-[1.05] tracking-tight",
-              wide && "lg:text-[40px]",
-            )}
-          >
-            <HeadlineText
-              value={copy.headline}
-              emClassName={green ? "text-white" : "text-teal-500"}
-            />
-          </h3>
-          <p
-            className={cn(
-              "mt-3 text-base leading-relaxed",
-              green ? "text-ink/80" : "text-stone-400",
-              wide && "lg:text-lg",
-            )}
-          >
-            {copy.desc}
-          </p>
-        </div>
-
-        {/* Phone, cropped by the card edge */}
-        <div className={cn("relative mt-auto h-[310px] shrink-0", wide && "lg:mt-0 lg:h-auto lg:flex-1")}>
-          <div className={cn("absolute inset-x-0 top-0", wide && "lg:top-14")}>
-            <Phone
-              src={getAsset(shot, locale)}
-              alt={copy.alt}
-              sizes="250px"
-              className="mx-auto w-[250px]"
-            />
-            {children}
-          </div>
+    <AnimateInView delay={delay}>
+      <article className="flex h-full flex-col text-center">
+        <h3 className="grid min-h-[2em] content-end font-display text-[21px] font-bold leading-none tracking-[-0.03em] text-white lg:text-[26px]">
+          <span>
+            <HeadlineText value={copy.headline} />
+          </span>
+        </h3>
+        <p className="mt-2.5 text-[15px] leading-snug text-dim lg:min-h-[3.9em]">{copy.desc}</p>
+        <div className="mt-auto h-[250px] overflow-hidden pt-5 sm:h-[320px] lg:h-[350px]">
+          <Phone
+            src={getAsset(shot, locale)}
+            alt={copy.alt}
+            sizes="230px"
+            className={cn("mx-auto w-full max-w-[230px]", lowered && "lg:mt-[44px]")}
+          />
         </div>
       </article>
     </AnimateInView>

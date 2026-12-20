@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FI-532 — Mockup A · Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f0e8; --panel:#e8e4d8; --card:#fbfaf6; --ink:#0e1410; --muted:#666b62; --rule:#d6d1c3;
+  --green:#12c77a; --green-deep:#0a7a4a; --green-ink:#04160e;
+  --serif:"Instrument Serif",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:1}
+em{font-style:italic;color:var(--green-deep)}
+.phone{container-type:inline-size}
+.phone>div{background:#0d0d0d;border-radius:15.3cqw;padding:2.45cqw;box-shadow:0 40px 80px -30px rgba(14,20,16,.55),0 0 0 1px rgba(14,20,16,.5)}
+.phone img{border-radius:13cqw;width:100%}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand img{width:30px;height:30px;border-radius:8px}
+nav ul{display:flex;gap:34px;list-style:none;padding:0}
+nav ul a{color:var(--muted)} nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 20px;font-weight:600;font-size:15px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 0}
+.hero .grid{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:stretch}
+.hero h1{font-size:clamp(64px,8.6vw,132px);margin:26px 0 28px;text-wrap:balance}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:10px;vertical-align:1px}
+.lede{font-size:20px;color:#3a403a;max-width:520px}
+.cta-row{display:flex;align-items:center;gap:22px;margin-top:36px;flex-wrap:wrap}
+.cta-row img{height:54px}
+.cta-row p{font-size:14px;color:var(--muted);line-height:1.4}
+.stage{position:relative;background:var(--panel);border-radius:28px;min-height:640px;overflow:hidden;
+  background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:56px 56px;background-position:-1px -1px}
+.stage .phone{position:absolute;left:61%;top:56px;width:310px;transform:translateX(-50%)}
+.tag{position:absolute;background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 18px;box-shadow:0 20px 40px -18px rgba(14,20,16,.35)}
+.tag .mono{color:var(--green-deep);font-size:10.5px}
+.tag b{display:block;font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.05;letter-spacing:-.02em}
+.tag small{font-size:12.5px;color:var(--muted)}
+.tag.t1{left:18px;top:236px} .tag.t2{right:18px;top:430px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--ink)}
+.facts div{padding:22px 24px 30px 0;border-right:1px solid var(--rule)}
+.facts div+div{padding-left:24px} .facts div:last-child{border-right:0}
+.facts .mono{display:block;margin-bottom:8px}
+.facts p{font-size:15px;color:var(--muted)}
+
+/* sections */
+section{padding:120px 0}
+.sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start;border-top:1px solid var(--ink);padding-top:22px;margin-bottom:64px}
+.sec-head .mono{color:var(--muted)} .sec-head .mono b{color:var(--ink);font-weight:500}
+.sec-head h2{font-size:clamp(44px,5.4vw,80px);max-width:900px}
+.sec-head p{margin-top:18px;max-width:560px;color:#3a403a;font-size:19px}
+
+/* method */
+.method{background:var(--green-ink);color:#eef5ef;border-radius:36px;padding:72px;display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:center}
+.method .big{font-size:clamp(96px,13vw,200px);color:var(--green);letter-spacing:-.04em}
+.method h3{font-family:var(--serif);font-weight:400;font-size:38px;line-height:1.1;margin:8px 0 18px}
+.method p{color:#b9cabd;max-width:440px}
+.ledger{background:#0b2418;border:1px solid #1c3d2b;border-radius:22px;padding:30px}
+.ledger .top{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.ledger .mono{color:#8fb39d}
+.ledger output{font-family:var(--serif);font-size:58px;line-height:1;letter-spacing:-.02em}
+input[type=range]{width:100%;margin:22px 0 26px;accent-color:var(--green);height:4px}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:3px;margin-bottom:8px}
+.bar i{display:block;border-radius:99px} .bar i:nth-child(1){flex:50;background:var(--green)} .bar i:nth-child(2){flex:30;background:#eef5ef} .bar i:nth-child(3){flex:20;background:#8fe3c2}
+.row{display:grid;grid-template-columns:54px 1fr auto;gap:16px;align-items:baseline;padding:18px 0;border-bottom:1px solid #1c3d2b}
+.row:last-of-type{border-bottom:0}
+.row .pct{font-family:var(--mono);font-size:14px;color:var(--green)}
+.row b{font-weight:600;font-size:18px} .row small{display:block;color:#8fb39d;font-size:14px}
+.row .amt{font-family:var(--mono);font-size:20px;font-variant-numeric:tabular-nums}
+.ledger .note{margin-top:14px;font-size:14px;color:#8fb39d}
+
+/* problems */
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.cols3>div{padding:28px 32px 8px 0;border-top:1px solid var(--rule);border-right:1px solid var(--rule)}
+.cols3>div+div{padding-left:32px} .cols3>div:last-child{border-right:0}
+.q{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.12;letter-spacing:-.01em;margin:14px 0 22px;min-height:2.3em}
+.cols3 p{color:#3a403a} .cols3 .mono{color:var(--green-deep)}
+
+/* features */
+.feat{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.tile{position:relative;background:var(--panel);border-radius:24px;overflow:hidden;min-height:430px;padding:30px}
+.tile .n{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.tile h3{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.02;letter-spacing:-.015em;margin:10px 0 10px;max-width:9em}
+.tile p{font-size:16px;color:#3a403a;max-width:300px}
+.tile .phone{position:absolute;width:250px;right:34px;top:40px}
+.tile.s6{grid-column:span 6;min-height:500px} .tile.s6 h3,.tile.s6 p{max-width:236px} .tile.s7 h3,.tile.s7 p{max-width:330px} .tile.s4{grid-column:span 4} .tile.s5{grid-column:span 5} .tile.s7{grid-column:span 7}
+.tile.s4 .phone,.tile.s5 .phone{width:210px;left:50%;right:auto;top:auto;bottom:-250px;transform:translateX(-50%)}
+.tile.s4,.tile.s5{min-height:520px}
+.tile.dark{background:var(--ink);color:var(--paper)} .tile.dark p{color:#b5bbb1} .tile.dark .n{color:#8b9187} .tile.dark em{color:var(--green)}
+.tile.green{background:var(--green)} .tile.green em{color:var(--green-ink)} .tile.green p{color:#06311f}
+.chip{display:inline-block;margin-top:18px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip small{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green-deep);font-weight:400}
+.more{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid var(--ink)}
+.more div{padding:22px 28px 22px 0;border-bottom:1px solid var(--rule)}
+.more b{display:block;font-weight:600} .more span{color:var(--muted);font-size:15px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.steps .num{font-family:var(--serif);font-size:120px;line-height:.8;color:var(--green-deep)}
+.steps h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:22px 0 10px}
+.steps p{color:#3a403a}
+
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.quotes figure{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:30px}
+.quotes blockquote{font-family:var(--serif);font-size:25px;line-height:1.22;letter-spacing:-.005em}
+.quotes figcaption{margin-top:22px;color:var(--muted)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1.15fr;gap:20px}
+.plan{border:1px solid var(--ink);border-radius:26px;padding:38px}
+.plan.pro{background:var(--ink);color:var(--paper)}
+.plan .price{font-family:var(--serif);font-size:88px;line-height:1;letter-spacing:-.03em;margin:16px 0 6px}
+.plan .price small{font-family:var(--sans);font-size:17px;letter-spacing:0;color:var(--muted)}
+.plan.pro .price small,.plan.pro .sub{color:#a5aca2}
+.plan .sub{color:var(--muted);font-size:15px}
+.plan ul{list-style:none;padding:0;margin:26px 0 30px;columns:1}
+.plan.pro ul{columns:2;column-gap:28px}
+.plan li{padding:9px 0 9px 26px;position:relative;font-size:16px;break-inside:avoid;border-top:1px solid color-mix(in srgb,currentColor 14%,transparent)}
+.plan li::before{content:"";position:absolute;left:2px;top:17px;width:10px;height:6px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+.plan.pro .btn{background:var(--green);color:var(--green-ink)}
+.badge{display:inline-block;background:var(--green);color:var(--green-ink);border-radius:99px;padding:4px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-left:10px;vertical-align:3px}
+
+/* faq */
+.faq{max-width:900px;margin-left:260px}
+details{border-top:1px solid var(--rule);padding:6px 0}
+details:last-child{border-bottom:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;font-family:var(--serif);font-size:30px;padding:18px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);font-size:22px;color:var(--green-deep)}
+details[open] summary::after{content:"–"}
+details p{padding:0 60px 24px 0;color:#3a403a;max-width:720px}
+
+/* cta + footer */
+.close{background:var(--panel);border-radius:36px;padding:88px 72px;display:grid;grid-template-columns:1fr auto;gap:56px;align-items:end}
+.close h2{font-size:clamp(60px,8vw,128px)}
+.close p{max-width:480px;margin:22px 0 30px;color:#3a403a;font-size:19px}
+.qr{background:var(--card);border:1px solid var(--rule);border-radius:22px;padding:18px;text-align:center}
+.qr img{width:150px;height:150px} .qr .mono{display:block;margin-top:12px;color:var(--muted);font-size:10.5px}
+footer{padding:48px 0 60px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer ul{display:flex;gap:26px;list-style:none;padding:0}
+
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none}}
+
+@media (max-width:980px){
+  .wrap{padding:0 22px} nav ul{display:none} section{padding:76px 0}
+  .hero .grid,.method,.plans,.close,.sec-head{grid-template-columns:1fr}
+  .stage{min-height:560px} .stage .phone{width:250px;left:58%} .tag{padding:10px 12px} .tag b{font-size:28px} .tag.t1{left:8px} .tag.t2{right:8px}
+  .tile.s6 h3,.tile.s6 p,.tile.s7 h3,.tile.s7 p{max-width:none}
+  .facts,.cols3,.steps,.quotes,.more{grid-template-columns:1fr}
+  .facts div,.cols3>div{border-right:0;padding-left:0!important}
+  .method{padding:36px 24px;gap:36px;border-radius:26px}
+  .tile.s6,.tile.s4,.tile.s5,.tile.s7{grid-column:span 12}
+  .tile.s6,.tile.s7{min-height:640px} .tile.s6 .phone,.tile.s7 .phone{left:50%;right:auto;top:auto;bottom:-250px;width:210px;transform:translateX(-50%)}
+  .plan.pro ul{columns:1} .faq{margin-left:0} .close{padding:44px 26px} .qr{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="../src/assets/logo/icon.png" alt="">FI-532</a>
+    <ul class="mono">
+      <li><a href="#method">The method</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn" href="#get">Get the app</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="grid">
+      <div class="rise">
+        <span class="mono"><span class="dot"></span>Shared household budget · iPhone</span>
+        <h1 class="serif">Know what’s <em>left to spend.</em></h1>
+        <p class="lede">One shared budget for couples, families and roommates. Every paycheck is split 50/30/20 automatically, so your whole household sees one honest number.</p>
+        <div class="cta-row">
+          <a href="#get"><img src="../src/assets/en/badge-ios-en.svg" alt="Download on the App Store"></a>
+          <p>Free to start.<br>No bank login, no credit card.</p>
+        </div>
+      </div>
+      <div class="stage rise" style="animation-delay:.12s">
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/home.png" alt="FI-532 dashboard showing $3,990 left to spend"></div></div>
+        <div class="tag t1"><span class="mono">Left to spend</span><b>$3,990</b><small>▲ $497 under pace</small></div>
+        <div class="tag t2"><span class="mono">Alex owes you</span><b>$42.10</b><small>Groceries · Internet · Dinner</small></div>
+      </div>
+    </div>
+    <div class="facts">
+      <div><span class="mono">No bank login</span><p>Your credentials never leave your bank.</p></div>
+      <div><span class="mono">Built for two or more</span><p>Couples, families and roommates.</p></div>
+      <div><span class="mono">Syncs in real time</span><p>Everyone sees the same numbers.</p></div>
+      <div><span class="mono">English &amp; Spanish</span><p>With your own currency.</p></div>
+    </div>
+  </div>
+</header>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><b>01</b> — Why FI-532</span>
+      <h2 class="serif">Money together is hard. <em>We make it simple.</em></h2>
+    </div>
+    <div class="cols3">
+      <div><span class="mono">With FI-532</span><p class="q">“Where did the money go this month?”</p><p>Every expense lands in needs, wants or savings automatically. You see exactly where each dollar went, as it happens.</p></div>
+      <div><span class="mono">With FI-532</span><p class="q">“Wait, who paid for what?”</p><p>Share one household, split expenses and settle up in seconds. No more awkward math at the end of the month.</p></div>
+      <div><span class="mono">With FI-532</span><p class="q">“We forgot that bill again.”</p><p>Every bill and subscription in one planner, with reminders before the due date and one-tap “paid”.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="method" style="padding-top:0">
+  <div class="wrap">
+    <div class="method">
+      <div>
+        <span class="mono" style="color:#8fb39d">02 — The method</span>
+        <div class="serif big">50/30/20</div>
+        <h3>The budget rule is in our name.</h3>
+        <p>Half for what you need, 30% for what you enjoy, 20% for your future. FI-532 does the split on every paycheck, so nobody has to open a spreadsheet.</p>
+      </div>
+      <div class="ledger">
+        <div class="top"><span class="mono">Monthly household income</span><output id="inc">$6,600</output></div>
+        <input type="range" id="rng" min="2000" max="20000" step="100" value="6600" aria-label="Monthly household income">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="row"><span class="pct">50%</span><div><b>Needs</b><small>Rent, groceries, utilities, transport</small></div><span class="amt" data-p=".5">$3,300</span></div>
+        <div class="row"><span class="pct">30%</span><div><b>Wants</b><small>Dining out, streaming, hobbies</small></div><span class="amt" data-p=".3">$1,980</span></div>
+        <div class="row"><span class="pct">20%</span><div><b>Savings</b><small>Emergency fund, investments, debt</small></div><span class="amt" data-p=".2">$1,320</span></div>
+        <p class="note">Prefer 60/20/20 or 40/30/30? Change the split any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><b>03</b> — Features</span>
+      <div>
+        <h2 class="serif">Less tracking. <em>More knowing.</em></h2>
+        <p>Logging an expense takes seconds, and often nothing at all. The rest of the app turns that into answers.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <article class="tile s6">
+        <span class="n">01</span><h3>Every paycheck <em>gets a job.</em></h3>
+        <p>Needs, wants and savings, split 50/30/20 for you. Unspent budget rolls into the next cycle.</p>
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/buckets.png" alt="Budget buckets"></div></div>
+      </article>
+      <article class="tile s6 dark">
+        <span class="n">02</span><h3>Budget <em>together.</em></h3>
+        <p>Shared or private expenses, fair shares by income, and settle-ups in a tap.</p>
+        <span class="chip"><small>Alex owes you</small>$42.10</span>
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/together.png" alt="Household balance"></div></div>
+      </article>
+      <article class="tile s4">
+        <span class="n">03</span><h3>Never miss <em>a bill.</em></h3><p>Due dates, reminders and one-tap “paid”.</p>
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/bills.png" alt="Bills planner"></div></div>
+      </article>
+      <article class="tile s4 green">
+        <span class="n" style="color:#06311f">04</span><h3>Apple Pay <em>logs itself.</em></h3><p>Tap to pay and the expense lands in FI-532.</p>
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/applepay.png" alt="Apple Pay auto-log"></div></div>
+      </article>
+      <article class="tile s4">
+        <span class="n">05</span><h3>Just <em>say it.</em></h3><p>Or snap the receipt. We fill in the rest.</p>
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/voice.png" alt="Voice transaction"></div></div>
+      </article>
+      <article class="tile s5 dark">
+        <span class="n">06</span><h3>Ask your budget <em>anything.</em></h3><p>Plain answers about your money, any time.</p>
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/assistant.png" alt="Assistant"></div></div>
+      </article>
+      <article class="tile s7" style="min-height:520px">
+        <span class="n">07</span><h3>See where <em>it goes.</em></h3>
+        <p>Every cycle compared with the last one, category by category, so you know what to cut and what's working.</p>
+        <span class="chip"><small>Dining out</small>−56% vs. last cycle</span>
+        <div class="phone"><div><img src="../src/assets/app-screens/v3/en/insights.png" alt="Insights"></div></div>
+      </article>
+    </div>
+    <div class="more">
+      <div><b>Receipt scanning</b><span>Point the camera and the total and line items fill themselves in.</span></div>
+      <div><b>Savings plan</b><span>Split your 20% across goals like an emergency fund or a vacation.</span></div>
+      <div><b>Shared shopping lists</b><span>Check off what you bought and turn it into one transaction.</span></div>
+      <div><b>Bill calendar</b><span>Every bill and subscription mapped onto the month.</span></div>
+      <div><b>Search and filters</b><span>Find any expense by person, category or amount in seconds.</span></div>
+      <div><b>CSV export</b><span>Your data is yours. Take it with you whenever you want.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono"><b>04</b> — How it works</span><h2 class="serif">Set up in <em>minutes.</em></h2></div>
+    <div class="steps">
+      <div><div class="num">1</div><h3>Create your household</h3><p>Pick your currency and your split: 50/30/20, or any ratio that fits your life.</p></div>
+      <div><div class="num">2</div><h3>Invite your people</h3><p>Add your partner, family or roommates by email. Everyone shares the same live budget.</p></div>
+      <div><div class="num">3</div><h3>Spend with a plan</h3><p>Log by voice, receipt or Apple Pay, and always know what's left to spend.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono"><b>05</b> — From households</span><h2 class="serif">Households saving more. <em>Every month.</em></h2></div>
+    <div class="quotes">
+      <figure><blockquote>Finally an app that makes budgeting with my partner simple. We can both see where our money is going and plan together.</blockquote><figcaption class="mono">Married, 2 kids</figcaption></figure>
+      <figure><blockquote>The recurring bills tracker is a lifesaver. I set it up once and now I never miss a payment.</blockquote><figcaption class="mono">Freelancer</figcaption></figure>
+      <figure><blockquote>I've saved more in 3 months with FI-532 than in the past year. The needs/wants/savings breakdown changed how I think.</blockquote><figcaption class="mono">Homeowner</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="mono"><b>06</b> — Pricing</span>
+      <div><h2 class="serif">Start free. <em>Upgrade when you're ready.</em></h2><p>No hidden fees. No credit card required for the free plan. Upgrade anytime through the App Store.</p></div>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <span class="mono">Free</span>
+        <div class="price">$0 <small>forever</small></div>
+        <p class="sub">Start your 50/30/20 journey — no credit card needed.</p>
+        <ul><li>Monthly budget dashboard</li><li>Up to 10 transactions / month</li><li>2 active recurring items</li><li>Category-based tracking</li><li>Household setup &amp; configuration</li><li>Secure authentication</li></ul>
+        <a class="btn ghost" href="#get">Get Started Free</a>
+      </div>
+      <div class="plan pro">
+        <span class="mono">Premium</span><span class="badge">Most popular</span>
+        <div class="price">$39.99 <small>/year</small></div>
+        <p class="sub">$3.33/mo, billed annually · or $4.99 billed monthly</p>
+        <ul><li>Unlimited transactions</li><li>Unlimited recurring items</li><li>Multi-member collaboration</li><li>Split expenses &amp; settle up</li><li>Bill reminders &amp; notifications</li><li>AI-powered financial reports</li><li>Shared shopping lists</li><li>Distribution calculator</li><li>CSV data export</li><li>Priority support</li></ul>
+        <a class="btn" href="#get">Get Annual Plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head"><span class="mono"><b>07</b> — FAQ</span><h2 class="serif">Questions, <em>answered.</em></h2></div>
+    <div class="faq">
+      <details open><summary>Do I have to connect my bank account?</summary><p>No. FI-532 never asks for your bank login. You add expenses by voice, by scanning a receipt, by typing them in, or automatically when you pay with Apple Pay.</p></details>
+      <details><summary>What is the 50/30/20 rule?</summary><p>It divides your after-tax income into 50% for needs, 30% for wants and 20% for savings. FI-532 automates the breakdown so you always know where you stand.</p></details>
+      <details><summary>Can I use a different split?</summary><p>Yes. 50/30/20 is the default, but you can change the percentages in your household settings — for example 60/20/20 or 40/30/30.</p></details>
+      <details><summary>How do I budget with my partner?</summary><p>Set up your household, then invite members by email from the household settings. Once they accept, you share a real-time view of the budget, transactions and balances.</p></details>
+      <details><summary>Is FI-532 free?</summary><p>It's free to download and the free plan never expires. Premium unlocks unlimited transactions, multi-member collaboration, AI reports and more.</p></details>
+      <details><summary>Is there an Android version?</summary><p>Not yet. FI-532 is currently available on iPhone through the App Store. Android is on the roadmap.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="get" style="padding-top:20px;padding-bottom:40px">
+  <div class="wrap">
+    <div class="close">
+      <div>
+        <h2 class="serif">Start budgeting <em>together.</em></h2>
+        <p>Download FI-532, set up your household and see what's left to spend before your next paycheck arrives.</p>
+        <a href="#"><img src="../src/assets/en/badge-ios-en.svg" alt="Download on the App Store" style="height:58px"></a>
+      </div>
+      <div class="qr"><img src="../src/assets/app-store-qr.svg" alt="QR code to the App Store"><span class="mono">Scan to download</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#" style="color:var(--ink)"><img src="../src/assets/logo/icon.png" alt="">FI-532</a>
+    <ul><li>The method</li><li>Features</li><li>Pricing</li><li>FAQ</li><li>Support</li><li>Legal</li></ul>
+    <span>© 2026 FI-532. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+const rng=document.getElementById('rng'),inc=document.getElementById('inc');
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+rng.addEventListener('input',()=>{inc.textContent=fmt(rng.value);document.querySelectorAll('.amt').forEach(a=>a.textContent=fmt(rng.value*a.dataset.p));});
+</script>
+</body>
+</html>
